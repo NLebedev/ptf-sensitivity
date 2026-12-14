@@ -8,13 +8,13 @@ I directed this work. OpenAI Codex developed the reflected grading argument and 
 
 ## Statement
 
-For a real polynomial $p$ of total degree at most $d$ on the uniform sign cube, with $n,d\ge 1$ and $\operatorname{sgn}(0)=1$, put $B_n\sim\operatorname{Bin}(n,1/2)$. The average number of single-coordinate flips that change the sign satisfies
+For a real polynomial $p$ of total degree at most $d$ on the uniform sign cube, with $n,d\ge 1$ and $\mathrm{sgn}(0)=1$, put $B_n\sim\mathrm{Bin}(n,1/2)$. The average number of single-coordinate flips that change the sign satisfies
 
-$$
-\operatorname{AS}(\operatorname{sgn} p)
-\le d\left(5\,\mathbb{E}|B_n-n/2|-\frac32\,\mathbf{1}_{n\ {\rm odd}}\right)
+```math
+\mathrm{AS}(\mathrm{sgn}\,p)
+\le d\left(5\,𝔼|B_n-n/2|-\frac32\,𝟏_{n\,\mathrm{odd}}\right)
 \le \frac{5}{\sqrt{2\pi}}\,d\sqrt n .
-$$
+```
 
 The coefficient is approximately **1.9947114020**. It is five sixths of the earlier $6/\sqrt{2\pi}$ coefficient of [Niedbala Giraudin](https://hexagonmath.org/pdf/2611.00439v1), formalized by [Petersen](https://github.com/mvp593/math/tree/55f332d62d249f4d39a25bc1ff1b1bef1b9c608b). The question of the best uniform coefficient remains open here.
 
