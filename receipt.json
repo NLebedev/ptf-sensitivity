@@ -1,0 +1,76 @@
+{
+  "compiler": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "rational": "9382566679625894988601727508489965298031/4703721385552194481955471263168955961494",
+  "sha256": {
+    "Audit.lean": "8f6f24492a708a3ec67baf1f543f1003c17b935d2e1bd9bc24ae7aea3058c0bf",
+    "Literal.lean": "366b155bfbcf517008ce3f346d7d102e3f458670ab4e1396558f34ed76d552ed",
+    "ReviewProof.lean": "d57583624b44a98d301fff6cf30b30db91206457f653e2c41ae57f669e7cb0c9",
+    "Submission.lean": "f198f8c9b12cba27dbc136e7815108906c8d3557b1dd2b425994252b719f5977",
+    "VerifierStatement.lean": "7bdf2589dc16ce832a81f9e59de61e8c277ee51ac38a361705dfd1cd4fecc14b",
+    "lake-manifest.json": "02880b9f1fd3a01591e667712f05f270748a06cc0dd01e8f6dbfa63dd282e111",
+    "check.py": "a966aea1a8300f5888c5230040aa214b2e5329b9c93a6a7c0c3b406a9fed4b55",
+    "rounding.py": "6a83a52e30e39507a63c05f02e5b61405f9f6fe3dd87f0a18e234ddc9beca9fb",
+    "Controlled.lean (derived)": "b7f000422138c086fc404f22c0a29b63062b7355119034ecbcde17fe3be907c4"
+  },
+  "runs": {
+    "controlled": {
+      "compiled": [
+        "VerifierStatement",
+        "Literal",
+        "Controlled",
+        "ReviewProof"
+      ],
+      "replayed": [
+        "VerifierStatement",
+        "Literal",
+        "Controlled",
+        "ReviewProof"
+      ],
+      "audits": {
+        "Independent.real_endpoint": "propext, Classical.choice, Quot.sound",
+        "Independent.rational_endpoint": "propext, Classical.choice, Quot.sound"
+      },
+      "wrong_bound_rejected": true
+    },
+    "standalone": {
+      "compiled": [
+        "Submission",
+        "Audit"
+      ],
+      "replayed": [
+        "Submission"
+      ],
+      "audits": {
+        "GradingGap.column_pythagoras": "propext, Classical.choice, Quot.sound",
+        "GradingGap.col_orthogonal_difference": "propext, Classical.choice, Quot.sound",
+        "GradingGap.stripe_budget": "propext, Classical.choice, Quot.sound",
+        "GradingGap.stripe_identity": "propext, Classical.choice, Quot.sound",
+        "GradingGap.grade_contraction": "propext, Classical.choice, Quot.sound",
+        "GradingGap.stair_bracket": "propext, Classical.choice, Quot.sound",
+        "GradingGap.stair_energy": "propext, Classical.choice, Quot.sound",
+        "GradingGap.stairs_one_step": "propext, Classical.choice, Quot.sound",
+        "GradingGap.stair_differences_orthogonal": "propext, Classical.choice, Quot.sound",
+        "GradingGap.negative_zero": "propext, Classical.choice, Quot.sound",
+        "GradingGap.skew_energy": "propext, Classical.choice, Quot.sound",
+        "GradingGap.component_contract": "propext, Classical.choice, Quot.sound",
+        "GradingGap.component_energy": "propext, Classical.choice, Quot.sound",
+        "GradingGap.difference_col": "propext, Classical.choice, Quot.sound",
+        "GradingGap.difference_energy": "propext, Classical.choice, Quot.sound",
+        "GradingGap.travel_budget": "propext, Classical.choice, Quot.sound",
+        "GradingGap.two_crossings": "propext, Classical.choice, Quot.sound",
+        "GradingGap.spatial_bound": "propext, Classical.choice, Quot.sound",
+        "GradingGap.scalar_charge": "propext, Classical.choice, Quot.sound",
+        "GradingGap.averaged_charge": "propext, Classical.choice, Quot.sound",
+        "GradingGap.wallis_refund": "propext, Classical.choice, Quot.sound",
+        "GradingGap.constant_edges": "propext, Classical.choice, Quot.sound",
+        "GradingGap.sensitivity_of_grading": "propext, Classical.choice, Quot.sound",
+        "GradingGap.polynomial_finite": "propext, Classical.choice, Quot.sound",
+        "GradingGap.polynomial_five": "propext, Classical.choice, Quot.sound",
+        "GradingGap.rational_bound": "propext, Classical.choice, Quot.sound",
+        "GradingGap.benchmark": "propext, Classical.choice, Quot.sound",
+        "Race.bound": "propext, Classical.choice, Quot.sound"
+      },
+      "audit_output": "'GradingGap.column_pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.col_orthogonal_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.stripe_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.stripe_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.grade_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.stair_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.stair_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.stairs_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.stair_differences_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.negative_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.skew_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.component_contract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.component_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.difference_col' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.difference_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.travel_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.two_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.spatial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.scalar_charge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.averaged_charge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.wallis_refund' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.constant_edges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.sensitivity_of_grading' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.polynomial_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.polynomial_five' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.rational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GradingGap.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]\nGradingGap.polynomial_finite {n d : ℕ} (hd : 1 ≤ d) (p : MvPolynomial (Fin n) ℝ) (hp : p.totalDegree ≤ d) :\n  OAI.LeanBlast.GotsmanLinial.averageSensitivity (OAI.LeanBlast.GotsmanLinial.polynomialThreshold p) ≤\n    ↑d * (5 * AverageSensitivity.mad n - GradingGap.correction n)\nGradingGap.polynomial_five {n d : ℕ} (hn : 1 ≤ n) (hd : 1 ≤ d) (p : MvPolynomial (Fin n) ℝ) (hp : p.totalDegree ≤ d) :\n  OAI.LeanBlast.GotsmanLinial.averageSensitivity (OAI.LeanBlast.GotsmanLinial.polynomialThreshold p) ≤\n    5 / √(2 * Real.pi) * ↑d * √↑n\nGradingGap.benchmark :\n  BigOSpeedrun.AverageSensitivity.Bound\n    (9382566679625894988601727508489965298031 / 4703721385552194481955471263168955961494)\ndef BigOSpeedrun.AverageSensitivity.Bound : ℚ → Prop :=\nfun C =>\n  ∀ (n d : ℕ),\n    1 ≤ n →\n      1 ≤ d →\n        d ≤ n →\n          ∀ (p : MvPolynomial (Fin n) ℝ),\n            p.totalDegree ≤ d →\n              OAI.LeanBlast.GotsmanLinial.averageSensitivity (OAI.LeanBlast.GotsmanLinial.polynomialThreshold p) ≤\n                ↑C * ↑d * √↑n\ndef OAI.LeanBlast.GotsmanLinial.polynomialThreshold : {n : ℕ} →\n  MvPolynomial (Fin n) ℝ → OAI.LeanBlast.GotsmanLinial.Cube n → ℝ :=\nfun {n} p x => OAI.LeanBlast.GotsmanLinial.thresholdSign (OAI.LeanBlast.GotsmanLinial.polynomialValue p x)\ndef OAI.LeanBlast.GotsmanLinial.averageSensitivity : {n : ℕ} → (OAI.LeanBlast.GotsmanLinial.Cube n → ℝ) → ℝ :=\nfun {n} f => ∑ i, ↑(OAI.LeanBlast.GotsmanLinial.sensitiveVertices f i).card / 2 ^ n\ndef OAI.LeanBlast.GotsmanLinial.thresholdSign : ℝ → ℝ :=\nfun t => if 0 ≤ t then 1 else -1\n'Race.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nRace.bound :\n  BigOSpeedrun.AverageSensitivity.Bound\n    (9382566679625894988601727508489965298031 / 4703721385552194481955471263168955961494)\n"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "instrument": "Comparator development build on macOS, Lean default kernel and Nanoda, no board submission",
+  "sha256_submission_file": "f198f8c9b12cba27dbc136e7815108906c8d3557b1dd2b425994252b719f5977",
+  "challenge": "cb7b949d16d8232b38d529dc628d317ec049666bedf184757114939a6d06d912",
+  "solution": "f198f8c9b12cba27dbc136e7815108906c8d3557b1dd2b425994252b719f5977",
+  "profile": {
+    "challenge_file": "challenges/average-sensitivity/VerifierStatement.lean",
+    "challenge_sha256": "7bdf2589dc16ce832a81f9e59de61e8c277ee51ac38a361705dfd1cd4fecc14b",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "manifest_file": "profiles/anthropic-lake-manifest.json",
+    "tools_file": "profiles/anthropic-tools.json",
+    "solution_module": "Submission",
+    "source_roots": [
+      "Submission"
+    ],
+    "theorem_names": [
+      "Race.bound"
+    ],
+    "bound_kind": "coefficient",
+    "maximum": "8",
+    "upstream_commit": "1581d4cbdd69a0faf34b2089614fe2a814316a6a"
+  },
+  "tools": {
+    "comparator": "3927ad383f208ae977c340a91c48ac9b497d2097",
+    "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+    "nanoda": "8de7e0c4ed3052745a7f8725164efd9e76d84c56"
+  },
+  "dependencies": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "settings": {
+    "challenge_module": "Challenge",
+    "solution_module": "Submission",
+    "theorem_names": [
+      "Race.bound"
+    ],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "enable_nanoda": true
+  },
+  "elapsed": 108.214,
+  "bound": "9382566679625894988601727508489965298031/4703721385552194481955471263168955961494",
+  "passed": true
+}

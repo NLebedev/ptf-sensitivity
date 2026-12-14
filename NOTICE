@@ -1,0 +1,59 @@
+Average sensitivity of polynomial threshold functions
+Nikita Lebedev
+
+The additions to the threshold proof and the accompanying code were developed
+with OpenAI Codex on 13–14 December 2026. Claude Fable 5.2 assisted with review.
+The software, including new project changes, is distributed under the
+Apache License, Version 2.0, to the extent applicable. No endorsement by
+upstream contributors or by the benchmark is implied.
+
+Source history and retained notices follow.
+
+Average sensitivity of polynomial thresholds, December 2026.
+
+This version includes modified source from the average-sensitivity proof
+published by Max Petersen (@mvp593), copyright (c) 2026 Max Petersen,
+and the signed cube model and parameterized statement in the pinned
+Big O Speedrun benchmark. The mathematical and code provenance appears
+in CHANGES.md. The new material concerns the negative-part estimate.
+The unmodified upstream notices follow. Their statements describe their
+respective source packages.
+
+=== mvp593/math, commit 55f332d62d249f4d39a25bc1ff1b1bef1b9c608b ===
+
+Average sensitivity coefficient 3.762
+Published by Anchen0823, 2026. Developed with assistance from OpenAI Codex.
+
+The OAI/ modules derive from OpenAI/math, revision
+1581d4cbdd69a0faf34b2089614fe2a814316a6a, under Apache-2.0.
+Modified files carry compatibility-change notices. Upstream mathematical
+construction and the original constant-eight proof are attributed to OpenAI.
+
+The improved finite one-sided coupling bound and the dimension-degree estimate
+are from Prathmesh Lagdive, Vaibhav Aglave, Suraj Damre,
+An elementary improvement of the average sensitivity bound for polynomial
+threshold functions (2026), source revision
+5e9f26cf74935f08be20f9ac4deb57b291d707d8.
+Their manuscript is CC BY 4.0 and their verification code is Apache-2.0.
+No manuscript text is reproduced here. The new Lean proofs and constant
+extraction are provided under Apache-2.0.
+
+Definitions/Def_GotsmanLinial.lean is the original platform problem interface
+from OpenAI/math revision adc7f1241b42e322a6451854ab7e4b4c146bf78a,
+as exposed by Prove2Me. Its provenance comments are retained.
+
+=== bigospeedrun/verifier, commit 5e9e4183dd2b5fcb2d90edd74df8a59a69635992 ===
+
+Average-sensitivity trusted statement proposal
+
+The unchanged OAI/Combinatorics/GotsmanLinial/Model.lean is authored by OpenAI,
+from openai/math commit 1581d4cbdd69a0faf34b2089614fe2a814316a6a, original path
+lean/OAI/Combinatorics/GotsmanLinial/Model.lean. It is Apache-2.0 licensed.
+
+Statement.lean is a separate parameterized board-target adapter, authored by
+Anchen0823 in 2026 with assistance from OpenAI Codex, under Apache-2.0.
+
+The existing coefficient-eight proposition in the upstream model is not
+assumed proved. No proof or new coefficient is supplied as part of this trusted
+statement proposal. The separately linked coefficient-3.762 proof retains its
+own attribution to OpenAI and to Prathmesh Lagdive, Vaibhav Aglave, Suraj Damre.

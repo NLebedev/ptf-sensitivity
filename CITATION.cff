@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the paper and acknowledge the upstream formalizations documented in CHANGES.md."
+title: "A coefficient below two for the average sensitivity of polynomial threshold functions"
+type: software
+authors:
+  - family-names: "Lebedev"
+    given-names: "Nikita"
+license: Apache-2.0
+abstract: "Lean verification and paper for the uniform average sensitivity bound with coefficient 5/sqrt(2*pi). An AI-assisted project directed by Nikita Lebedev."

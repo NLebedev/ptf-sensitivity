@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=22.5mm,right=22.5mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\pdfinfoomitdate=1
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152D46}
+\definecolor{sea}{HTML}{03695E}
+\definecolor{slate}{HTML}{566D7D}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,colorlinks=true,pdfauthor={Nikita Lebedev},pdftitle={A coefficient below two for the average sensitivity of polynomial threshold functions}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\pagestyle{plain}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\newcommand{\cube}{\mathbb F_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\AS}{\operatorname{AS}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\hs}[1]{\|#1\|_{2,\tau}}
+\title{A coefficient below two for the average\\sensitivity of polynomial threshold functions}
+\author{Nikita Lebedev}
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-0.7em}
+\begin{abstract}
+We prove that a polynomial threshold function of degree at most
+\(d\) on \(n\) bits has average sensitivity at most
+\((5/\sqrt{2\pi})\,d\sqrt n<1.995\,d\sqrt n\).
+More precisely it has at most \(5/2\) times the average sensitivity
+of the classical symmetric example in each dimension and degree.
+The relative estimate is proved analytically.
+We use the weighted polynomial spaces of OpenAI and the
+distance-two edge count of Niedbala Giraudin. We keep only the
+negative part of a shifted grading operator and subtract it from
+its reflection. The resulting matrix vanishes on every edge we
+wish to count, and both its energy and a bound on its coordinate
+commutators are explicit binomial sums.
+\end{abstract}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
+
+\section{Result}
+Write \(\Omega=\{-1,1\}^n\), \(N=2^n\), and let \(x^i\) denote the
+point obtained by reversing coordinate \(i\). For a sign function \(f\)
+define
+\[
+                  \AS(f)=\frac1N\sum_x\sum_{i=1}^n
+                      \one_{\{f(x)\ne f(x^i)\}} .
+\]
+Let \(B_j\) have distribution \(\operatorname{Bin}(j,1/2)\). Put
+\(\ell=\lfloor(n-d)/2\rfloor\), \(r=\lceil(n-d)/2\rceil\), and
+\[
+       S(n,d)=n\Pr\{\ell\le B_{n-1}\le n-1-r\}.
+\]
+This is the average sensitivity of the symmetric example that
+changes sign across the \(d\) most central layer boundaries. Indeed
+if \(t(x)\) is the number of positive coordinates then
+\(\prod_{j=\ell}^{n-1-r}(t(x)-j-1/2)\) defines such a threshold,
+and a coordinate is sensitive precisely when the other coordinates
+have their number of positive signs in that interval.
+
+\begin{theorem}\label{thm:result}
+Let \(1\le d\le n\) and \(f=\sgn p\), where the real polynomial
+\(p\) has degree at most \(d\), with \(\sgn(0)=1\).
+Put \(U=n/2-B_n\), \(Y_*=(U-d/2)_+\). Then
+\begin{align}
+  \AS(f)&\le S(n,d)+6d\,\EE Y_* \le \tfrac52 S(n,d),\label{eq:center}\\
+  \AS(f)&\le \frac{5}{\sqrt{2\pi}}\,d\sqrt n .\label{eq:constant}
+\end{align}
+\end{theorem}
+
+
+The exact extremal proposal of Gotsman and Linial~\cite{GL}
+was disproved by Chapman~\cite{Chapman} and, for quadratics, by
+Kim, Maldonado and Wellens~\cite{KMW}.
+For earlier sublinear bounds and the square-root exponent see
+\cite{DRST,HKM,Kane}. The uniform estimate of order \(d\sqrt n\) was proved by
+OpenAI~\cite[Theorem 1]{OAI} with coefficient 8.
+Lagdive, Aglave and Damre~\cite{LAD} sharpened the coupling
+step. See also the reconstruction by Chen~\cite{Chen}.
+A new comparison between edges and matrix energy led to the coefficient
+\(6/\sqrt{2\pi}\) in the preprint of Niedbala Giraudin~\cite{DNG}.
+For fixed \(d\), \(S(n,d)\sim\sqrt{2/\pi}\,d\sqrt n\), so
+\eqref{eq:constant} still leaves room between the bound and the
+symmetric example.
+
+We use the weighted grading from~\cite{OAI} and the spatial counting
+argument in~\cite[Lemma 3]{DNG}. The main change is the choice of
+matrix. Reflecting the part below \((n-d)/2\) in a diagonal
+sign gives a matrix vanishing on the edges to be counted.
+A trace estimate for its coordinate differences retains a
+term that saves at least \(S(n,d)/2\) in the edge count.
+\section{The reflected grading}\label{sec:grading}
+Multilinearize \(p\) on the cube and add \(\epsilon>0\) smaller
+than every \(|p(x)|\) with \(p(x)<0\). If there are no negative
+values, any positive \(\epsilon\) works. This removes zeros and
+preserves the threshold. Use the counting inner product on \(\mathbb R^\Omega\)
+and normalized trace \(\tau=N^{-1}\tr\), and put
+\(\hs{B}^2=\tau(B^\top B)\). Unsubscripted operator norms
+are Euclidean.
+
+Let \(D=\diag(\sqrt{|p|})\), let \(V_j\) be the space of multilinear
+polynomials of degree at most \(j\) on the cube, and let \(E_j\)
+project orthogonally onto \(D V_j\ominus D V_{j-1}\), with
+\(V_{-1}=0\). Put
+\[
+       W=\sum_{j=0}^n j E_j,\quad
+       h(x)=f(x)\prod_{i=1}^n x_i,\quad H=\diag(h),\quad
+       Z_i=\diag(x_i).
+\]
+These are the weighted grades and sign matrices of~\cite{OAI}.
+We will use the following identities and vanishing conditions.
+\begin{equation}\label{eq:facts}
+ \tau E_j=2^{-n}\binom nj,\qquad
+ E_s Z_i E_j=0\quad(|s-j|>1),\qquad E_s H E_j=0\quad(s+j<n-d).
+\end{equation}
+The first identity follows from invertibility of \(D\).
+For the second, coordinate multiplication raises degree by at most
+one and is symmetric. For the third, a matrix element between
+\(Du\) and \(Dv\), for \(u\in V_s,v\in V_j\), sums the product
+\(p u v\) against full parity. This vanishes if \(d+s+j<n\).
+
+
+For integers \(j\ge0\) set \(T_j=(jI-W)_+\).
+Our matrix is
+\[
+        Y=\tfrac12(T_\ell+T_r)=((n-d)I/2-W)_+,\qquad
+        K=H Y H-Y .
+\]
+The average formula holds on every integer grade.
+Then \(H K H=-K\), so \(K_{xy}=0\) whenever \(h(x)=h(y)\).
+In particular \(K\) has zero diagonal. As \(Y H Y=0\) by
+\eqref{eq:facts},
+\begin{equation}\label{eq:energy}
+                         \tau K^2=2\tau Y^2=2\EE Y_*^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:comm}
+For \(Z=Z_i\), put \(F_j=\Pr(B_{n-1}<j)\). Then
+\begin{equation}\label{eq:comm}
+       \|ZKZ-K\|\le1,\qquad \hs{ZKZ-K}^2\le F_\ell+F_r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first recall the bound \(\|[W,Z]\|\le1\) from~\cite{OAI}.
+Writing \(J=\sum_s(-1)^s E_s\), the contraction
+\((Z-JZJ)/2\) has just the adjacent-grade blocks of \(Z\).
+Conjugate it by the unitary \(\sum_s\mathrm i^s E_s\) on the
+complexification. The result is \(\mathrm i[W,Z]\).
+For \(P_j=\sum_{s\le j}E_s\), tridiagonality now gives
+\[
+               [T_j,Z]=-P_j[W,Z]P_j.
+\]
+Indeed \(u\mapsto(j-u)_+\) has slope \(-1\) between adjacent
+grades through \(j\) and zero thereafter. Consequently
+\(X_j=T_j-ZT_j Z\) has norm at most one.
+
+
+The identity \(\ell+r=n-d\) implies
+\[
+             T_\ell H T_r=T_\ell H Z T_r=0.
+\]
+Indeed the two grades before using \(Z\) are at most \(\ell-1\)
+and \(r-1\), and \(Z\) raises the latter by at most one. Since
+\(Z\) commutes with \(H\), expansion and transposition give
+\(X_\ell H X_r=X_r H X_\ell=0\). The crossed indices matter
+when \(n-d\) is odd, since \(2r-1=n-d\) is then outside
+the strict vanishing range. Thus
+\[
+  Z K Z-K=\tfrac12\big[(X_\ell-H X_r H)+(X_r-H X_\ell H)\big]
+\]
+is an average of two contractions. In each bracket the two
+symmetric summands have orthogonal ranges. The normalized squared
+Hilbert--Schmidt norm of either bracket is \(\hs{X_\ell}^2+\hs{X_r}^2\), so the
+same expression bounds that of the average.
+
+Finally set \(b_s=\hs{E_{s+1} Z E_s}^2\), with missing terms zero.
+Orthogonality and \(Z^2=I\) give
+\(b_{s-1}+b_s\le\tau E_s\). Only adjacent grades enter the
+commutator. Pairing consecutive terms,
+\begin{align*}
+       \hs{X_j}^2
+         &=\hs{[T_j,Z]}^2=2\sum_{s=0}^{j-1} b_s\\
+         &\le 2^{1-n}
+            \sum_{\substack{s=j-1,j-3,\ldots\\s\ge0}}\binom ns
+          = \Pr(B_{n-1}<j),
+\end{align*}
+where the last step uses Pascal's identity. This proves
+\eqref{eq:comm}.
+\end{proof}
+\section{Counting edges}
+Let \(\rho\) denote Hamming distance, and write
+\[
+ J_*=\frac1N\sum_{x,y}\rho(x,y)K_{xy}^2,\qquad
+ A_*=\frac n4-\tau K^2,\qquad
+ R_*=\frac1N\sum_{\rho(x,y)\ge3} K_{xy}^2 .
+\]
+All sums are over ordered pairs. Lemma~\ref{lem:comm} gives
+\begin{equation}\label{eq:J}
+         J_*=\frac14\sum_i\hs{Z_iKZ_i-K}^2
+                    \le\frac n4(F_\ell+F_r).
+\end{equation}
+
+\begin{lemma}\label{lem:spatial}
+One has
+\[
+          \AS(f)\le4A_*+4R_*
+               \le 6A_*-2(n/4-J_*).
+\]
+\end{lemma}
+\begin{proof}
+We give the distance-two count of~\cite[Lemma 3]{DNG} in this
+setting. The operator bound in \eqref{eq:comm}, applied to the
+point mass at \(x\), gives
+\[
+          e_i(x)=\frac14-\sum_{y:y_i\ne x_i}K_{xy}^2\ge0.
+\]
+Their normalized sum over all \(x,i\) is \(n/4-J_*\).
+If \(i\) is sensitive at \(x\) then \(h(x)=h(x^i)\) and
+\(K_{x,x^i}=0\). Summing the formula
+\(1/4=e_i(x)+\sum_{y:y_i\ne x_i}K_{xy}^2\)
+only for these pairs \(x,i\), we bound the total deficit by
+\(n/4-J_*\).
+
+For an unordered pair \(x,y\) at distance two with \(K_{xy}\ne0\)
+the signs \(h(x),h(y)\) are opposite. Each of the two paths
+of length two between them therefore has exactly one
+edge with equal endpoint signs. Hence across the two endpoints
+this pair contributes \(2K_{xy}^2\), counting also the reverse
+order. At distances at least three we use the full multiplicity
+\(\rho(x,y)\) for each order.
+
+Consequently, using \(K_{xx}=0\),
+\[
+ \frac{\AS(f)}4\le \frac n4-J_*
+      +\frac1N\sum_{\rho\ge2}(\rho-1)K_{xy}^2+R_*
+      = A_*+R_* .
+\]
+Finally \(2R_*\le J_*-\tau K^2\) proves the second bound.
+\end{proof}
+\section{Evaluation of the binomial sums}
+Let \(a=(n-d)/2\) and \(t_j(b)=(j-b)_+\).
+For any function \(g\) on \(\{0,\ldots,n\}\),
+\[
+ \EE[(n/2-B_n)g(B_n)]
+     =\frac n4\,\EE\big[g(B_{n-1})-g(B_{n-1}+1)\big].
+\]
+To see this, write \(n/2-B_n\) as a sum of \(n\) centered
+bit contributions and condition on the other \(n-1\) bits.
+For \(g=t_j\) the difference is the indicator of \(B_{n-1}<j\).
+As \(Y_*=(t_\ell(B_n)+t_r(B_n))/2\), we obtain
+\begin{equation}\label{eq:stein}
+       \EE Y_*^2+\frac d2\EE Y_*
+       =\EE UY_*=\frac n8(F_\ell+F_r).
+\end{equation}
+Symmetry gives \(n(1-F_\ell-F_r)=S(n,d)\).
+Substitute \eqref{eq:energy}, \eqref{eq:J} and \eqref{eq:stein}
+into Lemma~\ref{lem:spatial}. This gives
+\[
+       \AS(f)\le n-12\EE Y_*^2+\frac n2(F_\ell+F_r)
+                = S(n,d)+6d\,\EE Y_* .
+\]
+
+
+Here \(A_*=S(n,d)/4+d\,\EE Y_*\). Keeping only \(6A_*\)
+in Lemma~\ref{lem:spatial} would give
+\(\tfrac32S(n,d)+6d\,\EE Y_*\). The extra term
+\(-2(n/4-J_*)\) saves at least \(S(n,d)/2\) by \eqref{eq:J}.
+This uses the trace estimate in Lemma~\ref{lem:comm} for the
+reflected matrix in addition to the distance-two count.
+
+For the relative comparison in \eqref{eq:center},
+\[
+    \EE Y_*\le \EE[U\one_{\{B_n<r\}}]
+        =\frac n4\,\Pr(B_{n-1}=r-1)
+        \le\frac{S(n,d)}{4d}.
+\]
+We used the same summation formula for the indicator.
+By symmetry and unimodality each of the \(d\) central atoms in
+\(S(n,d)\) is at least as large as that at \(r-1\), with negative
+indices interpreted as zero.
+
+For the uniform coefficient, put \(b_n=\EE|U|\). The largest
+atom of \(B_{n-1}\) is \(2b_n/n\), by taking the indicator of
+\(U>0\) in the summation formula. Thus \(S(n,d)\le 2d b_n\).
+We also have \(\EE Y_*\le b_n/2\). If \(n=2m\), then
+\[
+ b_n=m\,4^{-m}\binom{2m}m\le\sqrt{n/(2\pi)}
+\]
+by the Wallis bound. This proves \eqref{eq:constant} for even \(n\).
+If \(n\) is odd, then \(b_n=b_{n+1}\) by averaging the last bit,
+and \(Y_*\le U_+-\one_{\{U>0\}}/2\) since \(d\ge1\).
+Consequently
+\[
+   \AS(f)\le 5d b_n-\tfrac32d
+    \le 5d\sqrt{(n+1)/(2\pi)}-\tfrac32d
+    \le 5d\sqrt{n/(2\pi)} .
+\]
+The last step uses \(\sqrt{n+1}-\sqrt n\le\sqrt2-1<3\sqrt{2\pi}/10\).
+This proves Theorem~\ref{thm:result}.\hfill\(\square\)
+
+Both uniform bounds extend to \(d>n\), since \(\AS(f)\le n\)
+and \(b_n\ge b_1=1/2\) by Jensen's inequality. The comparison
+with \(S(n,d)\) uses \(1\le d\le n\).
+\paragraph{Verification and credit.}
+The accompanying Lean 4.33.1 proof checks the uniform estimate
+\eqref{eq:constant} and its finite version with the odd correction
+(\texttt{GradingGap.polynomial\_five} and
+\texttt{polynomial\_finite}). The board statement
+\texttt{Race.bound} uses a rational upper approximation.
+Both parts of \eqref{eq:center} are paper arguments.
+The Lean development adapts work of Max Petersen, OpenAI,
+Anchen0823 and others credited in the repository. The optimal
+uniform coefficient remains open here.
+
+\paragraph{AI assistance.}
+Generative AI tools assisted with proof exploration, verification code, and editing.
+The author is responsible for the paper’s entire content.
+
+\begin{thebibliography}{10}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{GL}
+C.\ Gotsman and N.\ Linial,
+\href{https://doi.org/10.1007/BF01305949}{Spectral properties of threshold functions},
+Combinatorica 14 (1994), 35--50.
+\bibitem{Chapman}
+B.\ Chapman, \href{https://doi.org/10.1137/1.9781611975031.45}{The Gotsman--Linial conjecture is false},
+SODA 2018, 692--699.
+\bibitem{KMW}
+H.\ W.\ Kim, C.\ Maldonado and J.\ Wellens,
+\href{https://arxiv.org/abs/1709.06650}{On graphs and the Gotsman--Linial conjecture for \(d=2\)}, 2017.
+\bibitem{DRST}
+I.\ Diakonikolas, P.\ Raghavendra, R.\ Servedio and L.-Y.\ Tan,
+\href{https://arxiv.org/abs/0909.5011}{Average sensitivity and noise sensitivity of polynomial threshold functions}, 2009.
+\bibitem{HKM}
+P.\ Harsha, A.\ Klivans and R.\ Meka,
+\href{https://arxiv.org/abs/0909.5175}{Bounding the sensitivity of polynomial threshold functions}, 2009.
+\bibitem{Kane}
+D.\ Kane, \href{https://arxiv.org/abs/1210.1283}{The correct exponent for the Gotsman--Linial conjecture}, 2012.
+\bibitem{OAI}
+OpenAI,
+\href{https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Average-Sensitivity-of-Polynomial-Threshold-Functions-September-25-2026/main.pdf}{Average sensitivity of polynomial threshold functions},
+September 25, 2026, Sections 3--5.
+\bibitem{LAD}
+P.\ Lagdive, V.\ Aglave and S.\ Damre,
+\href{https://doi.org/10.5281/zenodo.23269472}{An elementary improvement
+of the average sensitivity bound for polynomial threshold functions},
+2026. See also \emph{A compensated coupling bound for the average
+sensitivity of polynomial threshold functions}, Research Square
+rs-11323154, October 2026.
+\bibitem{Chen}
+Q.\ Chen, \href{https://github.com/canghaimeng/openai-math-improvement/tree/main/problems/bound-127}{A uniform average-sensitivity bound},
+October 2026.
+\bibitem{DNG}
+D.\ Niedbala Giraudin,
+\href{https://hexagonmath.org/pdf/2611.00439v1}{An edge comparison with constant \(3/2\) and the coefficient \(6/\sqrt{2\pi}\) for the average sensitivity of polynomial threshold functions},
+Hexagon 2611.00439v1, November 14, 2026.
+\end{thebibliography}
+
+\bigskip
+\noindent{\small Nikita Lebedev\\
+\href{mailto:nlebedev.research@gmail.com}{\texttt{nlebedev.research@gmail.com}}}
+
+\end{document}
